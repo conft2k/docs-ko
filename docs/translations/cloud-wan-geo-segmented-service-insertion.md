@@ -251,7 +251,7 @@ AWS Cloud WAN 요금은 CNE당, 연결당, 처리된 데이터 GB당 부과됩�
 
 ## 저자 소개
 
-![Abhishek Kumar](https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/19/NetCDNBlog-1797-3.jpg)
+![Abhishek Kumar](https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/19/NetCDNBlog-1797-3.jpg){ .off-glb }
 
 ### Abhishek Kumar
 

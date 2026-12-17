@@ -38,6 +38,7 @@ extra_css:
 
 extra_javascript:
   - javascripts/toc-toggle.js
+  - javascripts/glightbox-alt.js
 
 plugins:
   - search:
@@ -48,7 +49,7 @@ plugins:
       touchNavigation: true
       loop: false
       effect: zoom
-      width: 100%
+      width: auto
       height: auto
       zoomable: true
       draggable: true

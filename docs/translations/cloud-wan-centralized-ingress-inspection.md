@@ -154,13 +154,13 @@ AWS Cloud WAN은 관리형 광역 네트워킹 서비스입니다. 여러 [Amazo
 
 ## 저자 소개
 
-![Mandar Alankar](https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2025/04/10/mandara_new.png)
+![Mandar Alankar](https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2025/04/10/mandara_new.png){ .off-glb }
 
 ### Mandar Alankar
 
 Mandar Alankar는 AWS의 Senior Networking Solutions Architect입니다. 네트워킹 기술에 열정을 갖고 있으며, 혁신을 통해 고객의 복잡한 문제를 해결하는 일을 좋아합니다. University of Colorado Boulder에서 통신(Telecommunications) 석사 학위를 받았습니다. 시애틀에 살며 여행과 야외 활동을 즐깁니다.
 
-![Vihar Kodakandla](https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/04/10/Adobe-Express-file-1.png)
+![Vihar Kodakandla](https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/04/10/Adobe-Express-file-1.png){ .off-glb }
 
 ### Vihar Kodakandla
 
