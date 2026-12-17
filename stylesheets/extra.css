@@ -1,8 +1,7 @@
 /* 넓은 화면에서 2단 배치: 왼쪽 목차, 오른쪽 본문.
-   좁은 화면에서는 Material 기본 동작(메뉴 버튼으로 여는 내비게이션)을 유지한다.
    목차 열이 보이는 너비(60em 이상) 전체에서 목차를 왼쪽에 둔다.
-   내비게이션 열은 76.25em 이상에서만 고정 열로 나오므로 그 구간에서만 숨긴다.
-   60em~76.25em에서는 내비게이션이 메뉴 버튼으로 여는 드로어라 그대로 둔다. */
+   사이트 이동은 머리글의 메뉴 버튼(site-menu.js)으로 하므로,
+   76.25em 이상에서 고정 열로 나오는 내비게이션 열은 숨긴다. */
 @media screen and (min-width: 60em) {
   .md-sidebar--secondary {
     order: -1;
@@ -13,7 +12,7 @@
   }
 }
 @media screen and (min-width: 76.25em) {
-  .md-sidebar--primary {
+  .tn-menu-ready .md-sidebar--primary {
     display: none;
   }
 }

@@ -57,30 +57,15 @@
   --tn-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
-/* 머리글과 탭: 남색 단색, 아래쪽에 민트 선 */
-.md-header,
-.md-tabs {
-  background-color: var(--md-primary-fg-color);
-}
+/* 머리글: 남색 단색 */
 .md-header {
+  background-color: var(--md-primary-fg-color);
   box-shadow: none;
-}
-.md-tabs {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .md-header__topic:first-child {
   font-family: var(--tn-heading-font);
   font-weight: 700;
   letter-spacing: -0.01em;
-}
-.md-tabs__link {
-  font-weight: 500;
-  opacity: 0.75;
-}
-.md-tabs__item--active .md-tabs__link,
-.md-tabs__link:hover {
-  color: var(--tn-mint);
-  opacity: 1;
 }
 
 /* 검색창: 알약 모양 */
@@ -246,12 +231,6 @@
 .md-nav__title .md-nav__button.md-logo {
   display: none;
 }
-/* 로고가 없으므로 넓은 화면에서 사이트 이름을 아래 탭의 왼쪽 끝에 맞춘다. */
-@media screen and (min-width: 76.25em) {
-  [dir] .md-header .md-header__title {
-    margin-left: 14px;
-  }
-}
 
 /* 저자 소개 카드: 테두리 상자 안에 왼쪽 사진, 오른쪽 이름과 소개. 좁은 화면에서는 위아래로 쌓는다. */
 .md-typeset .author-card {
@@ -295,5 +274,112 @@
   }
   .md-typeset .author-card > p {
     max-width: 100%;
+  }
+}
+
+/* 사이트 메뉴 버튼: 메뉴가 준비되면 Material 기본 햄버거 대신 모든 폭에서 사용 */
+.tn-menu-ready .md-header__button[for="__drawer"] {
+  display: none;
+}
+.tn-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 0.2rem 0 0.4rem;
+}
+.tn-menu__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.tn-menu__btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.tn-menu__btn:hover,
+.tn-menu__btn:focus-visible,
+.tn-menu__btn[aria-expanded="true"] {
+  border-color: var(--tn-mint);
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+.tn-menu__panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 10;
+  width: max-content;
+  min-width: 14rem;
+  max-width: min(22rem, calc(100vw - 1rem));
+  padding: 0.5rem;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--tn-line);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(10, 34, 56, 0.18);
+  max-height: calc(100vh - 3.6rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+.tn-menu__panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tn-menu__panel ul ul {
+  margin: 0.1rem 0 0.3rem 0.6rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--tn-line);
+}
+.tn-menu__link {
+  display: block;
+  padding: 0.4rem 0.6rem;
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+}
+.tn-menu__link--sub {
+  font-weight: 400;
+  color: var(--md-default-fg-color--light);
+}
+.tn-menu__link:hover {
+  color: var(--md-default-fg-color);
+  background: var(--md-default-fg-color--lightest);
+}
+.tn-menu__link:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: -2px;
+  background: none;
+}
+.tn-menu__link[aria-current="page"] {
+  color: var(--md-accent-fg-color);
+}
+
+.tn-menu__toc {
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--tn-line);
+}
+.tn-menu__heading {
+  margin: 0.2rem 0.6rem 0.3rem;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--md-default-fg-color--light);
+}
+@media screen and (min-width: 60em) {
+  .tn-menu__toc {
+    display: none;
   }
 }
