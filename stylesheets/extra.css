@@ -43,10 +43,13 @@
   }
 }
 
-/* 그림 확대(glightbox): 이전/다음 화살표가 그림 위 글자를 가리지 않게 숨긴다. 방향키로는 넘길 수 있다. */
+/* 그림 확대(glightbox): 이전/다음 버튼을 화면 아래 모서리로 옮겨 그림 가운데의 글자를 가리지 않게 한다.
+   버튼은 남겨 두어 키보드·화면 읽기 도구로도 그림을 넘길 수 있게 한다. */
 .glightbox-container .gnext,
 .glightbox-container .gprev {
-  display: none !important;
+  top: auto !important;
+  bottom: 1rem;
+  opacity: 0.85;
 }
 /* 본문 그림은 클릭하면 확대된다는 것을 커서로 알린다. */
 .md-typeset a.glightbox img {

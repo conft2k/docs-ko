@@ -1028,7 +1028,7 @@
 </table>
 <p>동서 NFG 3개는 세그먼트 간 검사에 <code>send-via</code>를 사용합니다. 송신 NFG 2개는 인터넷 송신에 <code>send-to</code>를 사용합니다. 앞의 3개는 지역 설계와 세그먼트 쌍 제약 조건에서 자연히 도출됩니다. 송신 NFG를 따로 두는 것은 뒤에서 설명할 이중 홉 재사용 제약 조건 때문입니다.</p>
 <p>연결은 세그먼트 또는 NFG 중 하나에만 속할 수 있고, 둘 다에 속할 수는 없습니다. 또한 NFG마다 전용 검사 VPC가 필요합니다. VPC 하나는 특정 코어 네트워크에 대해 코어 네트워크 연결을 하나만 가질 수 있습니다. 같은 검사 VPC를 서로 다른 서브넷으로 여러 NFG에 연결할 수 없습니다. 또한 NFG마다 리전당 연결을 하나만 가질 수 있습니다. 그래서 그림 1에서는 NFG 5개에 검사 VPC 6개를 따로 사용합니다. <code>CrossGeoNFG</code>에는 리전마다 하나씩 필요하기 때문입니다.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/22/figure1-cloudwan-geo-nfg-geoscoped-docrange-v4.png" data-desc-position="bottom"><img alt="us-east-1, us-west-2, eu-west-1에 걸친 지역 분할 AWS Cloud WAN 글로벌 네트워크의 아키텍처 다이어그램. 세그먼트 4개, NFG 5개, 검사 VPC, 북미와 유럽 간 이중 홉 검사를 보여 줍니다." src="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/22/figure1-cloudwan-geo-nfg-geoscoped-docrange-v4.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/22/figure1-cloudwan-geo-nfg-geoscoped-docrange-v4.png" data-desc-position="bottom"><img alt="us-east-1, us-west-2, eu-west-1에 걸친 지역 분할 AWS Cloud WAN 글로벌 네트워크의 아키텍처 다이어그램. 세그먼트 4개, NFG 5개, 검사 VPC, 북미와 유럽 간 이중 홉 검사를 보여 줍니다." src="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/22/figure1-cloudwan-geo-nfg-geoscoped-docrange-v4.png"></a></p>
 <p>코어 네트워크 정책은 이 설계를 세그먼트 작업 7개로 표현합니다. <code>send-to</code> 4개(세그먼트마다 해당 지역의 송신 NFG를 거치는 인터넷 송신 1개)와 이중 홉 <code>send-via</code> 3개(북미 Prod↔︎북미 Non-Prod, EU Prod↔︎EU Non-Prod, 지역 간 북미 Prod↔︎EU Prod)입니다. 정책의 핵심은 다음과 같습니다.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"segments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -1160,7 +1160,7 @@
 <p>중앙 집중식 IPv6 송신을 사용하려면 송신 어플라이언스에서 워크로드의 IPv6 출발지 주소를 변환합니다.</p>
 <h2 id="_3">지역 간 동서 트래픽과 패킷이 보여 주는 것<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <p>그림 2는 us-east-1과 eu-west-1에 걸친 AWS Cloud WAN 코어 네트워크를 보여 주며, <code>NorthAmericaProd</code>, <code>EuropeProd</code>, 지역 간 NFG 영역이 표시되어 있습니다. 정방향 흐름은 <code>EuropeProd</code> VPC에 도달하기 전에 각 리전의 CrossGeo 검사 VPC에서 검사됩니다. 세그먼트 라우팅 테이블과 두 리전의 NFG 라우팅 테이블도 함께 표시됩니다.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/28/figure2-intergeo-ew-flow-docrange-v4-1-1.png" data-desc-position="bottom"><img alt="NorthAmericaProd에서 CrossGeoNFG를 거쳐 EuropeProd로 가는 지역 간 동서 트래픽 다이어그램. us-east-1과 eu-west-1에서 검사되며, 각 단계에서 사용하는 세그먼트 라우팅 테이블과 NFG 라우팅 테이블을 보여 줍니다." src="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/28/figure2-intergeo-ew-flow-docrange-v4-1-1.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/28/figure2-intergeo-ew-flow-docrange-v4-1-1.png" data-desc-position="bottom"><img alt="NorthAmericaProd에서 CrossGeoNFG를 거쳐 EuropeProd로 가는 지역 간 동서 트래픽 다이어그램. us-east-1과 eu-west-1에서 검사되며, 각 단계에서 사용하는 세그먼트 라우팅 테이블과 NFG 라우팅 테이블을 보여 줍니다." src="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/28/figure2-intergeo-ew-flow-docrange-v4-1-1.png"></a></p>
 <p><strong>(A)</strong> <code>NorthAmericaProd</code> VPC 라우팅 테이블이 <code>10.102.0.0/24</code>를 AWS Cloud WAN 연결을 대상으로 매칭해 패킷을 코어 네트워크로 보냅니다.</p>
 <p><strong>(B)</strong> us-east-1 엣지의 <code>NorthAmericaProd</code> 세그먼트 라우팅 테이블이 <code>10.102.0.0/24</code>를 us-east-1 CrossGeo 검사 VPC를 대상으로 매칭합니다.</p>
 <p><strong>(C)</strong> us-east-1의 어플라이언스가 패킷을 검사한 뒤 코어 네트워크로 돌려보냅니다.</p>
@@ -1212,7 +1212,7 @@
 <p>테스트 계정에 <a href="https://github.com/aws-samples/sample-cloudwan-geo-segments-nfg-service-insertion">참조 템플릿</a>을 배포하고, 자체 라우팅 테이블과 캡처로 흐름을 추적해 봅니다. 그런 다음 EC2 전달기를 AWS Network Firewall 또는 자체 어플라이언스 집합으로 교체합니다. 자세한 내용은 <a href="https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html">AWS Cloud WAN 서비스 삽입 설명서</a>와 정책 <a href="https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-examples-service-insertion.html">예제</a>를 참조하십시오.</p>
 <hr>
 <h2 id="_8">저자 소개<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/19/NetCDNBlog-1797-3.jpg" data-desc-position="bottom"><img alt="Abhishek Kumar" src="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/19/NetCDNBlog-1797-3.jpg"></a></p>
+<p><img alt="Abhishek Kumar" class="off-glb" src="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/19/NetCDNBlog-1797-3.jpg"></p>
 <h3 id="abhishek-kumar">Abhishek Kumar<a class="headerlink" href="#abhishek-kumar" title="Permanent link">¶</a></h3>
 <p>Abhishek은 Amazon Web Services의 Senior Technical Account Manager로, 엔터프라이즈 고객을 지원하며 Networking TFC(Technical Field Community)에 소속되어 있습니다. AWS Direct Connect, AWS Transit Gateway, AWS Cloud WAN을 아우르는 하이브리드 연결과 네트워크 아키텍처를 고객과 함께 다루며, 고객이 복원력을 검토하고 다중 리전 네트워크를 설계하도록 돕습니다.</p>
 
@@ -1280,6 +1280,8 @@
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/toc-toggle.js"></script>
+      
+        <script src="../../javascripts/glightbox-alt.js"></script>
       
     
   
