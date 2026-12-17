@@ -1,14 +1,44 @@
 /* 넓은 화면에서 2단 배치: 왼쪽 목차, 오른쪽 본문.
-   좁은 화면에서는 Material 기본 동작(메뉴 버튼으로 여는 내비게이션)을 유지한다. */
-@media screen and (min-width: 76.25em) {
-  .md-sidebar--primary {
-    display: none;
-  }
+   좁은 화면에서는 Material 기본 동작(메뉴 버튼으로 여는 내비게이션)을 유지한다.
+   목차 열이 보이는 너비(60em 이상) 전체에서 목차를 왼쪽에 둔다.
+   내비게이션 열은 76.25em 이상에서만 고정 열로 나오므로 그 구간에서만 숨긴다.
+   60em~76.25em에서는 내비게이션이 메뉴 버튼으로 여는 드로어라 그대로 둔다. */
+@media screen and (min-width: 60em) {
   .md-sidebar--secondary {
     order: -1;
   }
   .md-content > .md-content__inner {
     margin-left: 1.2rem;
     margin-right: 1.2rem;
+  }
+}
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary {
+    display: none;
+  }
+}
+
+/* 목차 접기/펴기 버튼: 목차 열이 보이는 너비에서만 표시한다. */
+.toc-toggle {
+  display: none;
+}
+@media screen and (min-width: 60em) {
+  .toc-toggle {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border: 0.05rem solid var(--md-default-fg-color--lightest);
+    border-radius: 0.2rem;
+    color: var(--md-default-fg-color--light);
+    font-size: 0.7rem;
+    cursor: pointer;
+  }
+  .toc-toggle:hover,
+  .toc-toggle:focus-visible {
+    color: var(--md-default-fg-color);
+    border-color: var(--md-accent-fg-color);
+  }
+  body.toc-hidden .md-sidebar--secondary {
+    display: none;
   }
 }
