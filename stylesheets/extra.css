@@ -42,3 +42,13 @@
     display: none;
   }
 }
+
+/* 그림 확대(glightbox): 이전/다음 화살표가 그림 위 글자를 가리지 않게 숨긴다. 방향키로는 넘길 수 있다. */
+.glightbox-container .gnext,
+.glightbox-container .gprev {
+  display: none !important;
+}
+/* 본문 그림은 클릭하면 확대된다는 것을 커서로 알린다. */
+.md-typeset a.glightbox img {
+  cursor: zoom-in;
+}
