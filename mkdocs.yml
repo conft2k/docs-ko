@@ -23,7 +23,6 @@ theme:
         icon: material/weather-sunny
         name: 라이트 모드로 전환
   features:
-    - navigation.tabs
     - navigation.sections
     - navigation.indexes
     - navigation.top
@@ -36,6 +35,7 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - javascripts/site-menu.js
   - javascripts/toc-toggle.js
   - javascripts/glightbox-alt.js
 
@@ -76,4 +76,4 @@ nav:
   - 번역 자료:
       - translations/index.md
       - AWS Cloud WAN의 중앙 집중식 수신 트래픽 검사 아키텍처: translations/cloud-wan-centralized-ingress-inspection.md
-      - Service Insertion을 적용한 지역 분할 AWS Cloud WAN 설계: translations/cloud-wan-geo-segmented-service-insertion.md
+      - Service Insertion을 적용한 지리적 분할 AWS Cloud WAN 설계: translations/cloud-wan-geo-segmented-service-insertion.md
