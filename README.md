@@ -1,0 +1,26 @@
+# docs-ko
+
+AWS Networking Services 한국어 기술 자료와 번역 자료 사이트(https://docs.nettfc.net)의 소스입니다. MkDocs Material로 만듭니다.
+
+## 로컬 미리보기
+
+```bash
+uv venv
+uv pip install -r requirements.txt
+.venv/bin/mkdocs serve
+```
+
+## 글 추가
+
+1. `templates/article.md` 또는 `templates/translation.md`를 복사해 `docs/articles/` 또는 `docs/translations/` 아래에 둡니다.
+2. 내용을 작성합니다.
+3. `mkdocs.yml`의 `nav`에 새 글을 추가합니다.
+4. `.venv/bin/mkdocs build --strict`로 경고가 없는지 확인합니다.
+
+## 배포
+
+```bash
+.venv/bin/mkdocs gh-deploy --force
+```
+
+`docs/CNAME`이 함께 배포되어 커스텀 도메인이 유지됩니다.
