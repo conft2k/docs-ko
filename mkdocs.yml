@@ -1,10 +1,12 @@
 site_name: AWS Networking 문서
 site_url: https://docs.nettfc.net/
 repo_url: https://github.com/conft2k/docs-ko
-site_description: AWS Networking Services 한국어 기술 자료와 번역 자료
+site_description: AWS Networking Services 한국어 기술 자료와 번역 자료 (개인 운영, AWS 공식 문서 아님)
+copyright: 개인이 운영하는 비공식 사이트입니다. AWS 공식 문서가 아니며, 내용은 AWS의 공식 입장을 대변하지 않습니다.
 
 theme:
   name: material
+  custom_dir: overrides
   language: ko
   palette:
     - media: "(prefers-color-scheme: light)"
@@ -51,3 +53,5 @@ nav:
       - articles/index.md
   - 번역 자료:
       - translations/index.md
+      - AWS Cloud WAN의 중앙 집중식 수신 트래픽 검사 아키텍처: translations/cloud-wan-centralized-ingress-inspection.md
+      - 서비스 삽입을 적용한 지역 분할 AWS Cloud WAN 설계: translations/cloud-wan-geo-segmented-service-insertion.md

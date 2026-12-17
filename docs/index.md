@@ -2,6 +2,9 @@
 
 이 사이트는 AWS Networking Services에 관한 한국어 기술 자료와 번역 자료를 게시합니다. Amazon VPC, AWS Transit Gateway, AWS Direct Connect, AWS PrivateLink, Elastic Load Balancing, Amazon Route 53, Amazon CloudFront 등을 다룹니다.
 
+!!! warning "개인 운영 페이지"
+    이 사이트는 개인이 관리하는 페이지이며 AWS 공식 문서가 아닙니다. 내용은 AWS의 공식 입장을 대변하지 않습니다. 서비스 사양, 요금, 한도처럼 정확성이 중요한 정보는 [AWS 공식 문서](https://docs.aws.amazon.com/ko_kr/)에서 확인하십시오.
+
 ## 기술 자료
 
 서비스 동작 원리, 설계 패턴, 구성 방법 등을 직접 정리한 글입니다. [기술 자료](articles/index.md)에서 확인하실 수 있습니다.
