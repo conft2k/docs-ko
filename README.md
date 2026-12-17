@@ -21,8 +21,9 @@ uv pip install --python .venv/bin/python -r requirements.txt
 ## 배포
 
 ```bash
-.venv/bin/zensical build -c
-.venv/bin/ghp-import -n -p site
+scripts/deploy.sh
 ```
 
-`docs/CNAME`이 함께 배포되어 커스텀 도메인이 유지됩니다.
+스크립트는 최신 `gh-pages`를 가져오고, 이전 빌드를 지운 뒤 새로 빌드합니다. 빌드가 실패하거나 `site/index.html`·`site/CNAME`이 없으면 배포하지 않습니다. `docs/CNAME`이 함께 배포되어 커스텀 도메인이 유지됩니다.
+
+그림 확대(GLightbox 3.3.1, MIT)는 `docs/assets/vendor/glightbox/`에 포함해 외부 CDN 없이 동작합니다.

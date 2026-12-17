@@ -32,10 +32,12 @@ theme:
     - content.code.copy
 
 extra_css:
+  - assets/vendor/glightbox/glightbox.min.css
   - stylesheets/theme.css
   - stylesheets/extra.css
 
 extra_javascript:
+  - assets/vendor/glightbox/glightbox.min.js
   - javascripts/site-menu.js
   - javascripts/toc-toggle.js
   - javascripts/glightbox-alt.js

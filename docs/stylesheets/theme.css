@@ -82,9 +82,6 @@
 }
 
 /* Zensical: 검색창은 버튼이다. Material 검색 입력창과 같은 크기의 알약 모양으로 맞춘다. */
-html {
-  scrollbar-gutter: auto;
-}
 .md-header__source {
   display: none;
 }
