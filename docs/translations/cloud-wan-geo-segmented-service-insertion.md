@@ -251,8 +251,15 @@ AWS Cloud WAN 요금은 CNE당, 연결당, 처리된 데이터 GB당 부과됩�
 
 ## 저자 소개
 
-![Abhishek Kumar](https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/19/NetCDNBlog-1797-3.jpg){ .off-glb }
+<div class="author-card" markdown>
+
+![Abhishek Kumar](https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/10/19/NetCDNBlog-1797-3.jpg){ .off-glb width="100" height="133" }
+
+<div class="author-card__body" markdown>
 
 ### Abhishek Kumar
 
 Abhishek은 Amazon Web Services의 Senior Technical Account Manager로, 엔터프라이즈 고객을 지원하며 Networking TFC(Technical Field Community)에 소속되어 있습니다. AWS Direct Connect, AWS Transit Gateway, AWS Cloud WAN을 아우르는 하이브리드 연결과 네트워크 아키텍처를 고객과 함께 다루며, 고객이 복원력을 검토하고 다중 리전 네트워크를 설계하도록 돕습니다.
+
+</div>
+</div>
