@@ -6,7 +6,7 @@ AWS Networking Services 한국어 기술 자료와 번역 자료 사이트(https
 
 ```bash
 uv venv
-uv pip install -r requirements.txt
+uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/mkdocs serve
 ```
 
@@ -15,7 +15,8 @@ uv pip install -r requirements.txt
 1. `templates/article.md` 또는 `templates/translation.md`를 복사해 `docs/articles/` 또는 `docs/translations/` 아래에 둡니다.
 2. 내용을 작성합니다.
 3. `mkdocs.yml`의 `nav`에 새 글을 추가합니다.
-4. `.venv/bin/mkdocs build --strict`로 경고가 없는지 확인합니다.
+4. 섹션 첫 페이지(`docs/articles/index.md` 또는 `docs/translations/index.md`)의 목록에 새 글 링크를 추가합니다. 첫 글이면 `준비 중` 안내를 목록으로 바꿉니다.
+5. `.venv/bin/mkdocs build --strict`로 경고가 없는지 확인합니다.
 
 ## 배포
 
