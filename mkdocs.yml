@@ -6,7 +6,6 @@ copyright: 개인이 운영하는 비공식 사이트입니다. AWS 공식 문�
 
 theme:
   name: material
-  custom_dir: overrides
   language: ko
   palette:
     - media: "(prefers-color-scheme: light)"
