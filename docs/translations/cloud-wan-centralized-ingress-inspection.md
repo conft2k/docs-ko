@@ -160,7 +160,8 @@ AWS Cloud WAN은 관리형 광역 네트워킹 서비스입니다. 여러 [Amazo
 
 <div class="author-card__body" markdown>
 
-### Mandar Alankar
+**Mandar Alankar**
+{ .author-card__name }
 
 Mandar Alankar는 AWS의 Senior Networking Solutions Architect입니다. 네트워킹 기술에 열정을 갖고 있으며, 혁신을 통해 고객의 복잡한 문제를 해결하는 일을 좋아합니다. University of Colorado Boulder에서 통신(Telecommunications) 석사 학위를 받았습니다. 시애틀에 살며 여행과 야외 활동을 즐깁니다.
 
@@ -173,7 +174,8 @@ Mandar Alankar는 AWS의 Senior Networking Solutions Architect입니다. 네트�
 
 <div class="author-card__body" markdown>
 
-### Vihar Kodakandla
+**Vihar Kodakandla**
+{ .author-card__name }
 
 Vihar Kodakandla는 AWS의 Domain Specialist Engineer입니다. UOps 고객을 담당하는 엔지니어로서 고객 온보딩, 고객 상황 파악, Critical Workload Review를 통한 지속적이고 선제적인 메커니즘 제공에 집중하고 있습니다. 고객과 함께 복잡한 기술 문제를 해결하고, AWS 네트워킹 서비스 전반에서 복원력과 관찰성을 개선할 기회를 찾습니다.
 
