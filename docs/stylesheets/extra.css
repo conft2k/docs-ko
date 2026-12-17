@@ -1,0 +1,14 @@
+/* 넓은 화면에서 2단 배치: 왼쪽 목차, 오른쪽 본문.
+   좁은 화면에서는 Material 기본 동작(메뉴 버튼으로 여는 내비게이션)을 유지한다. */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary {
+    display: none;
+  }
+  .md-sidebar--secondary {
+    order: -1;
+  }
+  .md-content > .md-content__inner {
+    margin-left: 1.2rem;
+    margin-right: 1.2rem;
+  }
+}
