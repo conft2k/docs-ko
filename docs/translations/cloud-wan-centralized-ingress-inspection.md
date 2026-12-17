@@ -124,11 +124,11 @@ AWS Cloud WAN은 관리형 광역 네트워킹 서비스입니다. 여러 [Amazo
 
 ## AWS Cloud WAN을 사용한 중앙 집중식 수신 검사와 송신 검사의 통합
 
-강력한 네트워크 보안을 추구하는 조직은 양방향 트래픽 흐름에 대한 완전한 가시성과 통제가 필요합니다. 앞 섹션에서는 Network Firewall을 갖춘 전용 Ingress VPC를 사용한 중앙 집중식 수신 검사를 다뤘지만, 많은 고객은 AWS 환경을 떠나는 송신 트래픽도 검사하고 통제해야 합니다. AWS Cloud WAN은 송신 트래픽에는 [서비스 삽입](https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html) 기능을 사용하고 수신 트래픽에는 기존 검사 방식을 지원하는 방식으로 이를 통합해, 일원화된 보안 아키텍처를 구성합니다.
+강력한 네트워크 보안을 추구하는 조직은 양방향 트래픽 흐름에 대한 완전한 가시성과 통제가 필요합니다. 앞 섹션에서는 Network Firewall을 갖춘 전용 Ingress VPC를 사용한 중앙 집중식 수신 검사를 다뤘지만, 많은 고객은 AWS 환경을 떠나는 송신 트래픽도 검사하고 통제해야 합니다. AWS Cloud WAN은 송신 트래픽에는 [Service Insertion(서비스 삽입)](https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html) 기능을 사용하고 수신 트래픽에는 기존 검사 방식을 지원하는 방식으로 이를 통합해, 일원화된 보안 아키텍처를 구성합니다.
 
 ### 통합 아키텍처 개요
 
-그림 5는 두 가지 전문화된 방식을 통한 포괄적인 트래픽 검사를 보여 줍니다. 수신 트래픽의 경우, Network Firewall 엔드포인트를 갖춘 전용 Ingress VPC가 인터넷 게이트웨이로 들어오는 인터넷 트래픽을 검사한 뒤 AWS Cloud WAN 코어 네트워크를 통해 Application VPC로 라우팅합니다. 송신 트래픽의 경우, AWS Cloud WAN 서비스 삽입 기능이 [`send-to`](https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html) 세그먼트 동작을 사용해 Application VPC의 아웃바운드 트래픽이 인터넷이나 온프레미스 대상에 도달하기 전에 중앙 검사 지점을 거치도록 자동으로 보냅니다.
+그림 5는 두 가지 전문화된 방식을 통한 포괄적인 트래픽 검사를 보여 줍니다. 수신 트래픽의 경우, Network Firewall 엔드포인트를 갖춘 전용 Ingress VPC가 인터넷 게이트웨이로 들어오는 인터넷 트래픽을 검사한 뒤 AWS Cloud WAN 코어 네트워크를 통해 Application VPC로 라우팅합니다. 송신 트래픽의 경우, AWS Cloud WAN Service Insertion 기능이 [`send-to`](https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html) 세그먼트 동작을 사용해 Application VPC의 아웃바운드 트래픽이 인터넷이나 온프레미스 대상에 도달하기 전에 중앙 검사 지점을 거치도록 자동으로 보냅니다.
 
 !!! note "참고"
     Egress VPC(그림 5)에 표시된 GWLB 엔드포인트는 IPv4와 IPv6 트래픽 모두에 중앙 집중식 인터넷 송신을 제공합니다. IPv6 접두사는 할당된 VPC 안에서만 유효하므로, 인터넷으로 향하는 트래픽의 IPv6 주소는 반드시 중앙 집중식 Egress VPC에서 변환해야 합니다. 따라서 GWLB 뒤의 서드 파티 어플라이언스가 NAT66(상태 저장 IPv6-IPv6 네트워크 주소 변환) 또는 NPTv6(상태 비저장 일대일 IPv6 접두사 변환)을 지원해야 합니다. 이 글을 쓰는 시점에 Network Firewall은 NAT66/NPTv6을 지원하지 않습니다. 이 아키텍처는 글로벌 유니캐스트 주소(GUA), IPv6 고유 로컬 주소(ULA), 프라이빗 GUA IPv6 주소를 사용하는 리소스의 인터넷 송신을 지원합니다. 자세한 내용은 [Design and build IPv6 internet inspection architectures on AWS](https://aws.amazon.com/blogs/networking-and-content-delivery/design-and-build-ipv6-internet-inspection-architectures-on-aws/)를 참조하십시오.
@@ -140,7 +140,7 @@ AWS Cloud WAN은 관리형 광역 네트워킹 서비스입니다. 여러 [Amazo
 
 ## 고려 사항
 
-- **서비스 삽입 범위와 아키텍처 계획:** AWS Cloud WAN 서비스 삽입은 [`send-via`](https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html) 동작으로 중앙 집중식 East-West 트래픽 검사를, `send-to` 동작으로 중앙 집중식 인터넷 송신 트래픽 검사를 지원합니다. 인터넷 수신 시나리오에서는 계층형 검사 아키텍처를 구현할 수 있습니다. 먼저 전용 Ingress VPC에서 AWS Network Firewall(원래 클라이언트 IP 가시성을 유지) 같은 서비스로 1차 위협 필터링을 수행하고, 이어서 트래픽이 Ingress 세그먼트에서 Application 세그먼트로 라우팅될 때 East-West 세그먼트 분리 정책을 위해 선택적으로 Cloud WAN 서비스 삽입을 적용하는 방식입니다. 이 글에서는 Cloud WAN 라우팅 전에 VPC 경계에서 트래픽을 검사하는 단일 계층 수신 검사 방식을 보여 드립니다. 이 방식은 보안 태세를 유지하면서 이중 검사에 따른 부담을 피할 수 있습니다.
+- **Service Insertion 범위와 아키텍처 계획:** AWS Cloud WAN Service Insertion은 [`send-via`](https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html) 동작으로 중앙 집중식 East-West 트래픽 검사를, `send-to` 동작으로 중앙 집중식 인터넷 송신 트래픽 검사를 지원합니다. 인터넷 수신 시나리오에서는 계층형 검사 아키텍처를 구현할 수 있습니다. 먼저 전용 Ingress VPC에서 AWS Network Firewall(원래 클라이언트 IP 가시성을 유지) 같은 서비스로 1차 위협 필터링을 수행하고, 이어서 트래픽이 Ingress 세그먼트에서 Application 세그먼트로 라우팅될 때 East-West 세그먼트 분리 정책을 위해 선택적으로 Cloud WAN Service Insertion을 적용하는 방식입니다. 이 글에서는 Cloud WAN 라우팅 전에 VPC 경계에서 트래픽을 검사하는 단일 계층 수신 검사 방식을 보여 드립니다. 이 방식은 보안 태세를 유지하면서 이중 검사에 따른 부담을 피할 수 있습니다.
 - 로드 밸런싱 고려 사항:
     - **VPC 간 로드 밸런싱:**
         - ALB를 대상으로 하는 NLB를 사용할 때는 두 로드 밸런서가 반드시 같은 VPC와 AWS 계정에 있어야 합니다. 이 [제한](https://docs.aws.amazon.com/ko_kr/elasticloadbalancing/latest/network/application-load-balancer-target.html) 때문에 Application VPC의 ALB를 Ingress VPC의 NLB 대상으로 구성할 수 없습니다. AWS Cloud WAN 아키텍처를 설계할 때 이 제약을 신중하게 고려하는 것이 좋습니다. 반면 NLB는 AZ별 고정 IP 주소를 지원하므로, Application VPC의 NLB를 Ingress VPC의 ALB 대상(IP 대상 사용)으로 구성할 수 있습니다.

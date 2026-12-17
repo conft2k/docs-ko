@@ -1,4 +1,4 @@
-# 서비스 삽입을 적용한 지역 분할 AWS Cloud WAN 설계
+# Service Insertion을 적용한 지역 분할 AWS Cloud WAN 설계
 
 > 원문: [Designing geo-segmented AWS Cloud WAN with service insertion](https://aws.amazon.com/blogs/networking-and-content-delivery/designing-geo-segmented-aws-cloud-wan-with-service-insertion/) · 게시일: 2026-10-29 · 저자: Abhishek Kumar
 
@@ -10,15 +10,15 @@
 !!! note
     리전, 요금, 한도 등은 원문 게시일 기준입니다. 최신 내용은 원문과 AWS 공식 문서를 확인하시기 바랍니다.
 
-서비스 삽입을 적용해 지역별로 분할된 [AWS Cloud WAN](https://aws.amazon.com/ko/cloud-wan/) 네트워크를 구축하려면 두 가지 요구 사항을 동시에 충족해야 합니다. 첫째, 네트워크 세그먼트 분할은 리전별 데이터 상주 요건을 지켜야 합니다. 유럽에서 시작된 트래픽은 유럽 안에 머물러야 하고, 북미 워크로드는 북미 안에 머물러야 합니다. 둘째, 보안 팀은 동서(east-west, 세그먼트 간), 지역 간, 남북(north-south, 인터넷 송신) 흐름을 모든 곳에서 일관된 정책으로 *중앙 집중식* 검사하기를 원합니다.
+Service Insertion(서비스 삽입)을 적용해 지역별로 분할된 [AWS Cloud WAN](https://aws.amazon.com/ko/cloud-wan/) 네트워크를 구축하려면 두 가지 요구 사항을 동시에 충족해야 합니다. 첫째, 네트워크 세그먼트 분할은 리전별 데이터 상주 요건을 지켜야 합니다. 유럽에서 시작된 트래픽은 유럽 안에 머물러야 하고, 북미 워크로드는 북미 안에 머물러야 합니다. 둘째, 보안 팀은 동서(east-west, 세그먼트 간), 지역 간, 남북(north-south, 인터넷 송신) 흐름을 모든 곳에서 일관된 정책으로 *중앙 집중식* 검사하기를 원합니다.
 
-두 요구 사항을 동시에 충족하려는 순간 설계가 어려워집니다. 데이터 상주를 위한 제어와 중앙 집중식 검사를 위한 제어가 서로 영향을 주고, 이 상호 작용이 이 글의 모든 설계 결정을 좌우합니다. AWS Cloud WAN은 첫 번째 요구 사항을 *지역 제한 세그먼트*(특정 엣지 로케이션에 고정된 세그먼트)로 해결합니다. 두 번째 요구 사항은 [AWS Cloud WAN 서비스 삽입](https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html)과 *네트워크 기능 그룹(NFG, Network Function Group)*으로 해결합니다.
+두 요구 사항을 동시에 충족하려는 순간 설계가 어려워집니다. 데이터 상주를 위한 제어와 중앙 집중식 검사를 위한 제어가 서로 영향을 주고, 이 상호 작용이 이 글의 모든 설계 결정을 좌우합니다. AWS Cloud WAN은 첫 번째 요구 사항을 *지역 제한 세그먼트*(특정 엣지 로케이션에 고정된 세그먼트)로 해결합니다. 두 번째 요구 사항은 [AWS Cloud WAN Service Insertion](https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html)과 *네트워크 기능 그룹(NFG, Network Function Group)*으로 해결합니다.
 
 이 글에서는 이중 홉(dual-hop) 검사로 두 기능을 결합한, 바로 배포할 수 있는 4개 세그먼트·다중 리전 참조 아키텍처를 살펴봅니다. 그 과정에서 이 설계가 요구하는 결정도 다룹니다. 이중 홉과 단일 홉(single-hop)의 장단점, NFG 재사용 규칙, 세그먼트 쌍 제한, 그리고 처음부터 올바르게 설정해야 하는 검사 VPC(Virtual Private Cloud) 라우팅 요구 사항이 여기에 포함됩니다. 모든 결과는 실습 환경에서 검증했으며, 바로 배포할 수 있는 [AWS CloudFormation](https://aws.amazon.com/ko/cloudformation/) 템플릿을 함께 제공하는 aws-samples 저장소에서 받을 수 있습니다.
 
-## 지역 세그먼트와 NFG 서비스 삽입 결합
+## 지역 세그먼트와 NFG Service Insertion 결합
 
-기존 AWS Cloud WAN 서비스 삽입 지침은 세그먼트와 NFG를 따로 다룹니다. 실제 다중 지역 배포에는 세 가지 검사 패턴이 모두 동시에 필요합니다. 지역 내 세그먼트 간 검사(한 지역 안에서 프로덕션과 비프로덕션 간), 지역 간 검사(북미 프로덕션과 유럽 프로덕션 간), 남북 검사(각 세그먼트의 인터넷 송신)입니다. 지역 제한 세그먼트를 사용하면서 이 세 가지를 하나의 정책으로 표현하려고 할 때 제약 조건이 드러납니다.
+기존 AWS Cloud WAN Service Insertion 지침은 세그먼트와 NFG를 따로 다룹니다. 실제 다중 지역 배포에는 세 가지 검사 패턴이 모두 동시에 필요합니다. 지역 내 세그먼트 간 검사(한 지역 안에서 프로덕션과 비프로덕션 간), 지역 간 검사(북미 프로덕션과 유럽 프로덕션 간), 남북 검사(각 세그먼트의 인터넷 송신)입니다. 지역 제한 세그먼트를 사용하면서 이 세 가지를 하나의 정책으로 표현하려고 할 때 제약 조건이 드러납니다.
 
 ## 참조 아키텍처
 
@@ -237,7 +237,7 @@ AWS Cloud WAN 요금은 CNE당, 연결당, 처리된 데이터 GB당 부과됩�
 
 ## 결론
 
-지역 제한 세그먼트와 NFG 서비스 삽입을 결합하려면 몇 가지 제약 조건을 미리 계획해야 합니다. 깔끔한 정책은 다섯 부분으로 구성됩니다.
+지역 제한 세그먼트와 NFG Service Insertion을 결합하려면 몇 가지 제약 조건을 미리 계획해야 합니다. 깔끔한 정책은 다섯 부분으로 구성됩니다.
 
 - 데이터 상주를 위한 지역 제한 세그먼트
 - 각 리전이 독립적으로 검사하도록 검사 NFG 3개를 거치는 이중 홉 `send-via`
@@ -245,7 +245,7 @@ AWS Cloud WAN 요금은 CNE당, 연결당, 처리된 데이터 GB당 부과됩�
 - 모든 동서 검사 VPC의 라우팅 테이블 2개
 - 전체에 걸쳐 켜 둔 어플라이언스 모드
 
-테스트 계정에 [참조 템플릿](https://github.com/aws-samples/sample-cloudwan-geo-segments-nfg-service-insertion)을 배포하고, 자체 라우팅 테이블과 캡처로 흐름을 추적해 봅니다. 그런 다음 EC2 전달기를 AWS Network Firewall 또는 자체 어플라이언스 집합으로 교체합니다. 자세한 내용은 [AWS Cloud WAN 서비스 삽입 설명서](https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html)와 정책 [예제](https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-examples-service-insertion.html)를 참조하십시오.
+테스트 계정에 [참조 템플릿](https://github.com/aws-samples/sample-cloudwan-geo-segments-nfg-service-insertion)을 배포하고, 자체 라우팅 테이블과 캡처로 흐름을 추적해 봅니다. 그런 다음 EC2 전달기를 AWS Network Firewall 또는 자체 어플라이언스 집합으로 교체합니다. 자세한 내용은 [AWS Cloud WAN Service Insertion 설명서](https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html)와 정책 [예제](https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-examples-service-insertion.html)를 참조하십시오.
 
 ---
 
