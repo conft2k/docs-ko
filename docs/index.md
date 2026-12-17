@@ -1,4 +1,4 @@
-# AWS 네트워킹 읽기 노트
+# AWS 네트워킹 톺아보기
 
 이 사이트는 AWS Networking Services를 공부하며 정리한 기술 자료와 한국어 번역 자료를 모아 두는 개인 노트입니다. Amazon VPC, AWS Transit Gateway, AWS Direct Connect, AWS PrivateLink, Elastic Load Balancing, Amazon Route 53, Amazon CloudFront 등을 다룹니다.
 
