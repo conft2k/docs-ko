@@ -239,3 +239,15 @@
 .md-copyright a {
   margin-left: 0.25em;
 }
+
+/* 로고: 머리글과 메뉴 드로어의 로고를 모두 숨긴다. */
+.md-header__button.md-logo,
+.md-nav__title .md-nav__button.md-logo {
+  display: none;
+}
+/* 로고가 없으므로 넓은 화면에서 사이트 이름을 아래 탭의 왼쪽 끝에 맞춘다. */
+@media screen and (min-width: 76.25em) {
+  [dir] .md-header .md-header__title {
+    margin-left: 14px;
+  }
+}
