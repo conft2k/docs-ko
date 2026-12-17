@@ -1,13 +1,13 @@
 # docs-ko
 
-AWS Networking Services 한국어 기술 자료와 번역 자료 사이트(https://docs.nettfc.net)의 소스입니다. MkDocs Material로 만듭니다.
+AWS Networking Services 한국어 기술 자료와 번역 자료 사이트(https://docs.nettfc.net)의 소스입니다. [Zensical](https://zensical.org/)(Material for MkDocs의 후속 도구)로 만듭니다. 설정은 `mkdocs.yml`을 그대로 씁니다.
 
 ## 로컬 미리보기
 
 ```bash
 uv venv
 uv pip install --python .venv/bin/python -r requirements.txt
-.venv/bin/mkdocs serve
+.venv/bin/zensical serve
 ```
 
 ## 글 추가
@@ -16,12 +16,13 @@ uv pip install --python .venv/bin/python -r requirements.txt
 2. 내용을 작성합니다.
 3. `mkdocs.yml`의 `nav`에 새 글을 추가합니다.
 4. 섹션 첫 페이지(`docs/articles/index.md` 또는 `docs/translations/index.md`)의 목록에 새 글 링크를 추가합니다. 첫 글이면 `준비 중` 안내를 목록으로 바꿉니다.
-5. `.venv/bin/mkdocs build --strict`로 경고가 없는지 확인합니다.
+5. `.venv/bin/zensical build -c`가 "No issues found"로 끝나는지 확인합니다.
 
 ## 배포
 
 ```bash
-.venv/bin/mkdocs gh-deploy --force
+.venv/bin/zensical build -c
+.venv/bin/ghp-import -n -p site
 ```
 
 `docs/CNAME`이 함께 배포되어 커스텀 도메인이 유지됩니다.
