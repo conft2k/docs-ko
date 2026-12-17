@@ -18,27 +18,67 @@
 }
 
 /* 목차 접기/펴기 버튼: 목차 열이 보이는 너비에서만 표시한다. */
-.toc-toggle {
+.toc-rail {
   display: none;
 }
+/* 목차 접기 버튼: 본문 카드 왼쪽 경계선 위, 화면 세로 가운데에 붙어 따라온다. */
 @media screen and (min-width: 60em) {
+  .toc-rail {
+    display: block;
+    position: sticky;
+    top: calc(50vh - 0.8rem);
+    z-index: 2;
+    /* 버튼 높이만큼 잡아 카드 위아래 끝에서도 버튼 전체가 카드 안에 머물게 하고, 본문은 밀지 않는다. */
+    height: 1.6rem;
+  }
+  .toc-rail + .md-content__inner {
+    margin-top: -1.6rem;
+  }
+  /* 버튼이 목차 열 쪽으로 튀어나온 폭만큼 띄워 목차 스크롤바를 가리지 않게 한다. */
+  .md-content {
+    margin-left: 1rem;
+  }
   .toc-toggle {
-    display: inline-block;
-    margin-bottom: 0.8rem;
-    padding: 0.2rem 0.6rem;
-    border: 0.05rem solid var(--md-default-fg-color--lightest);
-    border-radius: 0.2rem;
+    position: absolute;
+    top: 0;
+    left: calc(-0.8rem - 0.5px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0;
     color: var(--md-default-fg-color--light);
-    font-size: 0.7rem;
+    background: var(--md-default-bg-color);
+    border: 1px solid var(--tn-line);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(10, 34, 56, 0.12);
     cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .toc-toggle svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.2s;
+  }
+  body.toc-hidden .toc-toggle svg {
+    transform: rotate(180deg);
   }
   .toc-toggle:hover,
   .toc-toggle:focus-visible {
-    color: var(--md-default-fg-color);
+    color: var(--md-accent-fg-color);
     border-color: var(--md-accent-fg-color);
+  }
+  .toc-toggle:focus-visible {
+    outline: 2px solid var(--md-accent-fg-color);
+    outline-offset: 2px;
   }
   body.toc-hidden .md-sidebar--secondary {
     display: none;
+  }
+  /* 목차를 접어도 경계선 위 버튼이 화면 밖으로 잘리지 않게 카드 왼쪽에 여백을 둔다. */
+  body.toc-hidden .md-content {
+    margin-left: 1.2rem;
   }
 }
 
