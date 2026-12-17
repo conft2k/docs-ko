@@ -81,6 +81,25 @@
   }
 }
 
+/* Zensical: 검색창은 버튼이다. Material 검색 입력창과 같은 크기의 알약 모양으로 맞춘다. */
+html {
+  scrollbar-gutter: auto;
+}
+.md-header__source {
+  display: none;
+}
+@media screen and (min-width: 60em) {
+  .md-search__button {
+    width: 11.7rem;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+  .md-search__button:hover,
+  .md-search__button:focus {
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+}
+
 /* 본문: 둥근 카드 */
 @media screen and (min-width: 60em) {
   .md-main__inner {
