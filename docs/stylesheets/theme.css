@@ -1,0 +1,226 @@
+/* 모던 테마: 남색 머리글, 민트·하늘색 강조, 둥근 카드형 본문.
+   색 대비는 본문 글자·링크 모두 4.5:1 이상으로 맞췄다. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Sora:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --tn-navy: #0A2238;
+  --tn-navy2: #103A57;
+  --tn-mint: #00F59B;
+  --tn-sky: #0BB4E4;
+  --md-text-font: "Inter", "Noto Sans KR";
+  --md-code-font: "JetBrains Mono";
+  --tn-heading-font: "Sora", "Noto Sans KR", "Inter", sans-serif;
+  --tn-radius: 14px;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--tn-navy);
+  --md-primary-fg-color--light: var(--tn-navy2);
+  --md-primary-fg-color--dark: #071827;
+  --md-primary-bg-color: #FFFFFF;
+  --md-accent-fg-color: #08739F;
+  --md-accent-fg-color--transparent: rgba(8, 115, 159, 0.1);
+  --md-default-bg-color: #F6F9FB;
+  --md-default-fg-color: #0F1B24;
+  --md-default-fg-color--light: #3B4A56;
+  --md-default-fg-color--lighter: #6A7A86;
+  --md-default-fg-color--lightest: #DCE5EC;
+  --md-typeset-color: #0F1B24;
+  --md-typeset-a-color: #08739F;
+  --md-footer-bg-color: var(--tn-navy);
+  --md-footer-bg-color--dark: #071827;
+  --tn-card: #FFFFFF;
+  --tn-line: #DCE5EC;
+  --tn-shadow: 0 1px 2px rgba(10, 34, 56, 0.04), 0 8px 24px rgba(10, 34, 56, 0.06);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #071827;
+  --md-primary-fg-color--light: var(--tn-navy2);
+  --md-primary-fg-color--dark: #050F1A;
+  --md-primary-bg-color: #FFFFFF;
+  --md-accent-fg-color: var(--tn-mint);
+  --md-accent-fg-color--transparent: rgba(0, 245, 155, 0.1);
+  --md-accent-bg-color: #0A1B2B;
+  --md-default-bg-color: #0A1B2B;
+  --md-default-fg-color: #E1EAF1;
+  --md-default-fg-color--light: #B4C4D0;
+  --md-default-fg-color--lighter: #8597A5;
+  --md-default-fg-color--lightest: #243B50;
+  --md-typeset-color: #E1EAF1;
+  --md-typeset-a-color: var(--tn-sky);
+  --md-code-bg-color: #0E2133;
+  --md-footer-bg-color: #071827;
+  --md-footer-bg-color--dark: #050F1A;
+  --tn-card: #0E2133;
+  --tn-line: #243B50;
+  --tn-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* 머리글과 탭: 남색 단색, 아래쪽에 민트 선 */
+.md-header,
+.md-tabs {
+  background-color: var(--md-primary-fg-color);
+}
+.md-header {
+  box-shadow: none;
+}
+.md-tabs {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.md-header__topic:first-child {
+  font-family: var(--tn-heading-font);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.md-tabs__link {
+  font-weight: 500;
+  opacity: 0.75;
+}
+.md-tabs__item--active .md-tabs__link,
+.md-tabs__link:hover {
+  color: var(--tn-mint);
+  opacity: 1;
+}
+
+/* 검색창: 알약 모양 */
+.md-search__form {
+  border-radius: 999px;
+}
+@media screen and (min-width: 60em) {
+  .md-search__form {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+  .md-search__form:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+}
+
+/* 본문: 둥근 카드 */
+@media screen and (min-width: 60em) {
+  .md-main__inner {
+    margin-top: 1.6rem;
+  }
+  .md-content {
+    background-color: var(--tn-card);
+    border: 1px solid var(--tn-line);
+    border-radius: var(--tn-radius);
+    box-shadow: var(--tn-shadow);
+    margin-bottom: 1.6rem;
+  }
+  .md-content > .md-content__inner {
+    padding: 0.8rem 1.6rem 1.2rem;
+  }
+}
+
+/* 제목: Sora 굵게 */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: var(--tn-heading-font);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--md-typeset-color);
+}
+.md-typeset h1 {
+  font-size: 1.9em;
+  line-height: 1.25;
+}
+.md-typeset h2 {
+  font-size: 1.45em;
+  padding-top: 0.4em;
+  border-top: 1px solid var(--tn-line);
+}
+.md-typeset h1 + h2,
+.md-typeset > h2:first-child {
+  border-top: 0;
+}
+.md-typeset h4,
+.md-typeset h5 {
+  font-weight: 700;
+}
+
+/* 본문 글자 */
+.md-typeset {
+  font-size: 0.82rem;
+  line-height: 1.75;
+}
+.md-typeset a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s;
+}
+.md-typeset a:hover {
+  text-decoration-color: currentColor;
+}
+.md-typeset .headerlink,
+.md-typeset a.glightbox {
+  text-decoration: none;
+}
+
+/* 인용, 안내 상자, 표, 코드, 그림 */
+.md-typeset blockquote {
+  border-left: 3px solid var(--tn-sky);
+  background-color: var(--md-code-bg-color);
+  border-radius: 0 10px 10px 0;
+  padding: 0.4rem 0.9rem;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 12px;
+  border-width: 1px;
+  box-shadow: none;
+  font-size: 0.76rem;
+}
+.md-typeset .admonition-title,
+.md-typeset summary {
+  border-radius: 12px 12px 0 0;
+}
+.md-typeset table:not([class]) {
+  border-radius: 12px;
+  border: 1px solid var(--tn-line);
+  font-size: 0.74rem;
+}
+/* 스크립트로 스크롤 래퍼가 생긴 표만 모서리를 자른다. 래퍼가 없으면 표 자체의 가로 스크롤을 유지한다. */
+.md-typeset__table > table:not([class]) {
+  overflow: hidden;
+}
+.md-typeset table:not([class]) th {
+  background-color: var(--md-code-bg-color);
+  font-weight: 600;
+}
+.md-typeset pre > code {
+  border-radius: 12px;
+}
+.md-typeset :not(pre) > code {
+  border-radius: 6px;
+}
+.md-typeset img {
+  border-radius: 10px;
+}
+
+/* 목차 */
+.md-nav__title {
+  font-family: var(--tn-heading-font);
+  font-weight: 700;
+}
+.md-nav--secondary .md-nav__item .md-nav__link--active,
+.md-nav__link:hover {
+  color: var(--md-accent-fg-color);
+}
+
+/* 목차 접기 버튼: 알약 모양 */
+.toc-toggle {
+  border-radius: 999px !important;
+  background-color: transparent;
+}
+
+/* 바닥글 */
+.md-footer-meta {
+  background-color: var(--md-footer-bg-color--dark);
+}
+.md-footer {
+  --md-footer-fg-color--lighter: rgba(255, 255, 255, 0.7);
+}

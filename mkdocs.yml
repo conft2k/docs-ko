@@ -7,14 +7,19 @@ copyright: 개인이 운영하는 비공식 사이트입니다. AWS 공식 문�
 theme:
   name: material
   language: ko
+  font: false
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
         name: 다크 모드로 전환
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: 라이트 모드로 전환
@@ -28,6 +33,7 @@ theme:
     - content.code.copy
 
 extra_css:
+  - stylesheets/theme.css
   - stylesheets/extra.css
 
 extra_javascript:
