@@ -1,0 +1,1368 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="AWS Networking Services 한국어 기술 자료와 번역 자료 (개인 운영, AWS 공식 문서 아님)">
+      
+      
+      
+        <link rel="canonical" href="https://docs.nettfc.net/translations/cloud-wan-centralized-ingress-inspection/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../cloud-wan-geo-segmented-service-insertion/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>AWS Cloud WAN의 중앙 집중식 수신 트래픽 검사 아키텍처 - AWS Networking 문서</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#aws-cloud-wan" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+이 사이트는 개인이 운영하는 페이지이며 AWS 공식 문서가 아닙니다. 공식 정보는 <a href="https://docs.aws.amazon.com/ko_kr/">AWS 공식 문서</a>를 확인하십시오.
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../.." title="AWS Networking 문서" class="md-header__button md-logo" aria-label="AWS Networking 문서" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AWS Networking 문서
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              AWS Cloud WAN의 중앙 집중식 수신 트래픽 검사 아키텍처
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="다크 모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="라이트 모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/conft2k/docs-ko" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  홈
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../articles/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  기술 자료
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  번역 자료
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AWS Networking 문서" class="md-nav__button md-logo" aria-label="AWS Networking 문서" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AWS Networking 문서
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/conft2k/docs-ko" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../articles/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    기술 자료
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    기술 자료
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    번역 자료
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    번역 자료
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS Cloud WAN의 중앙 집중식 수신 트래픽 검사 아키텍처
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS Cloud WAN의 중앙 집중식 수신 트래픽 검사 아키텍처
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        인터넷 수신을 위한 분산 배포 모델
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="인터넷 수신을 위한 분산 배포 모델">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        분산 배포 모델의 장점
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        분산 배포 모델의 단점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aws-cloud-wan_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS Cloud WAN을 사용한 중앙 집중식 인터넷 수신 아키텍처
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AWS Cloud WAN을 사용한 중앙 집중식 인터넷 수신 아키텍처">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ingress-vpc-application-vpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        시나리오 1: Ingress VPC와 Application VPC가 같은 리전에 있는 경우
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="시나리오 1: Ingress VPC와 Application VPC가 같은 리전에 있는 경우">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        아키텍처
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        패킷 흐름 살펴보기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="패킷 흐름 살펴보기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정방향 트래픽 흐름
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        반환 트래픽 흐름
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        다중 리전 수신 확장
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ingress-vpc-application-vpc-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        시나리오 2: Ingress VPC와 Application VPC가 서로 다른 AWS 리전에 있는 경우
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="시나리오 2: Ingress VPC와 Application VPC가 서로 다른 AWS 리전에 있는 경우">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        아키텍처
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aws-cloud-wan_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS Cloud WAN을 사용한 중앙 집중식 수신 검사와 송신 검사의 통합
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AWS Cloud WAN을 사용한 중앙 집중식 수신 검사와 송신 검사의 통합">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        통합 아키텍처 개요
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        고려 사항
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        결론
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        저자 소개
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="저자 소개">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mandar-alankar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mandar Alankar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vihar-kodakandla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vihar Kodakandla
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-wan-geo-segmented-service-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    서비스 삽입을 적용한 지역 분할 AWS Cloud WAN 설계
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        인터넷 수신을 위한 분산 배포 모델
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="인터넷 수신을 위한 분산 배포 모델">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        분산 배포 모델의 장점
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        분산 배포 모델의 단점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aws-cloud-wan_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS Cloud WAN을 사용한 중앙 집중식 인터넷 수신 아키텍처
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AWS Cloud WAN을 사용한 중앙 집중식 인터넷 수신 아키텍처">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ingress-vpc-application-vpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        시나리오 1: Ingress VPC와 Application VPC가 같은 리전에 있는 경우
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="시나리오 1: Ingress VPC와 Application VPC가 같은 리전에 있는 경우">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        아키텍처
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        패킷 흐름 살펴보기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="패킷 흐름 살펴보기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정방향 트래픽 흐름
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        반환 트래픽 흐름
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        다중 리전 수신 확장
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ingress-vpc-application-vpc-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        시나리오 2: Ingress VPC와 Application VPC가 서로 다른 AWS 리전에 있는 경우
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="시나리오 2: Ingress VPC와 Application VPC가 서로 다른 AWS 리전에 있는 경우">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        아키텍처
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aws-cloud-wan_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS Cloud WAN을 사용한 중앙 집중식 수신 검사와 송신 검사의 통합
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AWS Cloud WAN을 사용한 중앙 집중식 수신 검사와 송신 검사의 통합">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        통합 아키텍처 개요
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        고려 사항
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        결론
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        저자 소개
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="저자 소개">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mandar-alankar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mandar Alankar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vihar-kodakandla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vihar Kodakandla
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="aws-cloud-wan">AWS Cloud WAN의 중앙 집중식 수신 트래픽 검사 아키텍처<a class="headerlink" href="#aws-cloud-wan" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>원문: <a href="https://aws.amazon.com/blogs/networking-and-content-delivery/centralized-ingress-inspection-architecture-in-aws-cloud-wan/">Centralized ingress inspection architecture in AWS Cloud WAN</a> · 게시일: 2026-04-21 · 저자: Vihar Kodakandla, Mandar Alankar</p>
+</blockquote>
+<p>번역일: 2026-12-17</p>
+<div class="admonition warning">
+<p class="admonition-title">AI 번역 안내</p>
+<p>이 글은 AI를 활용해 번역했습니다. 번역 과정에서 오류나 어색한 표현이 있을 수 있으므로, 정확한 내용은 원문을 확인하십시오. 이 번역은 AWS가 제공하는 공식 번역이 아닙니다.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>리전, 요금, 한도 등은 원문 게시일 기준입니다. 최신 내용은 원문과 AWS 공식 문서를 확인하시기 바랍니다.</p>
+</div>
+<p>이 글에서는 <a href="https://aws.amazon.com/ko/cloud-wan/">AWS Cloud WAN</a>을 사용해 검사 기능을 갖춘 중앙 집중식 인터넷 수신(ingress)을 구현하는 아키텍처 패턴을 살펴봅니다. 실제 예시와 배포 시나리오를 따라가며 여러 설계 고려 사항과 중앙 집중식 인터넷 송신(egress)과의 통합 전략을 검토합니다. 또한 AWS Cloud WAN의 코어 네트워킹 기능을 <a href="https://aws.amazon.com/ko/network-firewall/">AWS Network Firewall</a>, <a href="https://aws.amazon.com/ko/elasticloadbalancing/application-load-balancer/">Application Load Balancer</a>(ALB), <a href="https://aws.amazon.com/ko/elasticloadbalancing/network-load-balancer/">Network Load Balancer</a>(NLB) 같은 다른 AWS 네트워킹 서비스와 함께 사용해, 조직의 요구 사항에 맞는 견고하고 안전한 인터넷 수신 아키텍처를 구축하는 방법을 보여 드립니다.</p>
+<p>AWS Cloud WAN은 관리형 광역 네트워킹 서비스입니다. 여러 <a href="https://aws.amazon.com/ko/about-aws/global-infrastructure/regions_az/">Amazon Web Services(AWS) 리전</a>과 온프레미스 위치에서 실행되는 리소스를 프라이빗하게 연결하는 통합 글로벌 네트워크를 구축, 관리, 모니터링할 수 있습니다. 중앙 대시보드에서 네트워크 정책을 정의하고, 라우팅을 자동화하고, 전체 인프라의 네트워크 상태와 성능을 시각화할 수 있으므로, 전통적으로 복잡했던 글로벌 네트워크 구축과 운영 작업이 간소해집니다.</p>
+<p>조직은 분산된 애플리케이션 전반에서 일관된 보안 통제와 규정 준수 요구 사항을 유지하기 위해 검사 기능을 갖춘 중앙 집중식 네트워크 아키텍처를 구현하는 경우가 많습니다. 보안 팀은 이 구조를 사용해 인터넷으로 향하는 모든 트래픽을 중앙 검사 지점으로 모으고, 그곳에서 침입 탐지/방지 시스템(IDS/IPS), 웹 애플리케이션 방화벽(WAF), 데이터 유출 방지(DLP) 도구 같은 포괄적인 보안 조치를 구현할 수 있습니다. 이러한 보안 통제를 중앙 집중화하면 공격 표면을 줄이고, 보안 운영을 간소화하고, 클라우드 환경 전체에 균일한 정책을 적용할 수 있습니다.</p>
+<h2 id="_1">인터넷 수신을 위한 분산 배포 모델<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>분산 수신 배포 모델에서는 각 애플리케이션 <a href="https://aws.amazon.com/ko/vpc/">Amazon Virtual Private Cloud</a>(Amazon VPC)가 자체 <a href="https://docs.aws.amazon.com/ko_kr/vpc/latest/userguide/VPC_Internet_Gateway.html">인터넷 게이트웨이</a>를 통해 인터넷에서 직접 트래픽을 받도록 구성하고, 검사를 위한 방화벽 어플라이언스나 Network Firewall 엔드포인트를 로컬에 배포합니다.</p>
+<h3 id="_2">분산 배포 모델의 장점<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>단순한 트래픽 흐름:</strong> 인터넷에서 애플리케이션으로 직접 라우팅하므로 지연 시간과 네트워크 홉이 줄어듭니다.</li>
+<li><strong>격리된 장애 도메인:</strong> 한 VPC의 문제가 다른 애플리케이션에 영향을 주지 않습니다.</li>
+<li><strong>독립적인 확장:</strong> 각 애플리케이션이 수신 용량을 독립적으로 확장할 수 있습니다.</li>
+</ul>
+<h3 id="_3">분산 배포 모델의 단점<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>운영 복잡성:</strong> VPC마다 전용 방화벽 인프라를 관리해야 하므로 운영 부담이 몇 배로 늘고 구성 드리프트 위험이 커집니다.</li>
+<li><strong>정책 관리:</strong> 분산된 여러 방화벽 인스턴스에서 보안 정책을 일관되게 유지하는 데 상당한 운영 부담이 따릅니다.</li>
+<li><strong>비용 비효율:</strong> VPC마다 리소스(방화벽, 게이트웨이, 엔드포인트)를 중복으로 두어야 하므로 규모가 커질수록 전체 비용이 늘어납니다.</li>
+</ul>
+<p>분산 아키텍처를 사용할 수 없는 경우도 있습니다. 예를 들어 애플리케이션 VPC에 인터넷 게이트웨이를 허용하지 않는 정책이 있거나, 조직이 인터넷을 오가는 모든 트래픽이 AWS Cloud WAN을 거치도록 요구하는 경우입니다. 이러한 보안 요구 사항을 해결하려면 운영 부담을 줄이면서 일관된 보안 통제를 제공하는 중앙 집중식 아키텍처를 사용할 수 있습니다. 또한 이 중앙 집중식 방식을 사용하면 인터넷 게이트웨이 연결을 특정 VPC로 중앙에서 제한해 인터넷 액세스를 통제할 수 있습니다.</p>
+<p>분산 방화벽 배포 패턴과 중앙 집중식 방화벽 배포 패턴을 자세히 비교한 내용은 <a href="https://aws.amazon.com/blogs/networking-and-content-delivery/design-your-firewall-deployment-for-internet-ingress-traffic-flows">Design your firewall deployment for internet ingress traffic flows</a>를 참조하십시오.</p>
+<h2 id="aws-cloud-wan_1">AWS Cloud WAN을 사용한 중앙 집중식 인터넷 수신 아키텍처<a class="headerlink" href="#aws-cloud-wan_1" title="Permanent link">&para;</a></h2>
+<p>중앙 집중식 수신 배포 모델에서는 AWS 네트워크로 들어오는 모든 트래픽이 보안 어플라이언스를 호스팅하는 Ingress VPC를 거칩니다. 트래픽은 그곳에서 AWS Cloud WAN을 통해 다른 VPC에 있는 대상 애플리케이션으로 전달됩니다.</p>
+<p>이 섹션에서는 AWS Cloud WAN을 사용하는 일반적인 중앙 집중식 인터넷 수신 아키텍처 두 가지를 자세히 살펴봅니다. 각 설계 패턴을 검토하고, 이 구성에서 트래픽이 어떻게 이동하는지 이해할 수 있도록 패킷 흐름을 자세히 분석합니다.</p>
+<ul>
+<li>시나리오 1: Ingress VPC와 Application VPC가 같은 리전에 있는 경우</li>
+<li>시나리오 2: Ingress VPC와 Application VPC가 서로 다른 AWS 리전에 있는 경우</li>
+</ul>
+<h3 id="1-ingress-vpc-application-vpc">시나리오 1: Ingress VPC와 Application VPC가 같은 리전에 있는 경우<a class="headerlink" href="#1-ingress-vpc-application-vpc" title="Permanent link">&para;</a></h3>
+<p>첫 번째 시나리오에서는 Ingress VPC와 Application VPC가 모두 같은 리전에 있는 배포를 살펴봅니다. 이 패턴은 관리를 간소화하고 보안 통제와 애플리케이션 사이의 지연 시간을 낮춰야 하는 조직에 적합합니다. 패킷이 보안 어플라이언스를 거쳐 보안 정책을 준수하면서 의도한 대상에 도달하는 과정을 분석합니다.</p>
+<p>그림 1은 리전마다 전용 Ingress VPC와 Application VPC를 두는 중앙 집중식 수신 아키텍처를 보여 줍니다. AWS Cloud WAN 코어 네트워크는 세그먼트 두 개를 사용합니다.</p>
+<ul>
+<li><strong>Ingress 세그먼트:</strong> Ingress VPC(인터넷 게이트웨이, Network Firewall 엔드포인트, ALB 포함)가 Ingress 세그먼트에 연결됩니다.</li>
+<li><strong>Application 세그먼트:</strong> Application VPC(인터넷 게이트웨이 없이 워크로드를 호스팅)가 Application 세그먼트에 연결됩니다.</li>
+</ul>
+<p>이 글에서는 Network Firewall을 사용한 중앙 집중식 검사를 보여 드리지만, 이 아키텍처 개념과 트래픽 흐름 패턴은 서드 파티 방화벽 솔루션과 함께 <a href="https://aws.amazon.com/ko/elasticloadbalancing/gateway-load-balancer/">Gateway Load Balancer(GWLB)</a>를 배포하는 경우에도 그대로 적용됩니다.</p>
+<p>중앙 집중식 인터넷 수신 아키텍처에서는 Ingress VPC에 로드 밸런서(NLB/ALB)가 반드시 있어야 합니다. AWS Cloud WAN은 계층 3에서 동작하므로, 인터넷 연결 애플리케이션에 필요한 계층 7(HTTP/HTTPS) 또는 계층 4(TCP/UDP) 로드 밸런싱과 애플리케이션 처리를 수행할 수 없기 때문입니다. 이 아키텍처에서 인터넷 트래픽은 먼저 Ingress VPC(인터넷 게이트웨이가 있는 VPC)의 로드 밸런서에 도달한 다음, AWS Cloud WAN을 거쳐 프라이빗 Application VPC로 라우팅되어야 합니다.</p>
+<p>듀얼 스택 애플리케이션의 경우 Ingress VPC의 로드 밸런서가 인터넷 클라이언트로부터 IPv4와 IPv6 트래픽을 모두 받도록 구성할 수 있습니다. 단, Application VPC의 대상은 IPv4 주소만 사용해야 한다는 점에 유의하십시오. IPv6 대상에는 IP 유형 대상만 지원되고, IPv6 주소는 로드 밸런서와 같은 VPC의 IPv6 주소 공간에 속해야 하기 때문입니다. 피어링된 VPC나 <a href="https://aws.amazon.com/ko/transit-gateway/">AWS Transit Gateway</a>, AWS Cloud WAN, <a href="https://aws.amazon.com/ko/directconnect/">AWS Direct Connect</a>로 연결된 네트워크의 IPv6 주소는 대상으로 지정할 수 없습니다. 자세한 내용은 <a href="https://docs.aws.amazon.com/ko_kr/whitepapers/latest/ipv6-on-aws/scaling-the-dual-stack-network-design-in-aws.html">Scaling the dual-stack network design in AWS</a> 문서를 참조하십시오.</p>
+<h4 id="_4">아키텍처<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
+<p>코어 네트워크 정책은 다음과 같이 구성합니다.</p>
+<ul>
+<li>양방향 트래픽 흐름을 위해 Ingress 세그먼트와 Application 세그먼트 간 공유를 활성화합니다.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>이 글에서는 Application 세그먼트 하나를 사용하지만, 실제 배포에는 보통 여러 환경(Production, Development, Staging)을 나타내는 세그먼트가 여러 개 있습니다. 세그먼트 공유를 사용하면 Ingress 세그먼트가 이렇게 격리된 모든 세그먼트에 중앙 집중식 검사를 제공할 수 있습니다.</p>
+</div>
+<p><img alt="그림 1: Ingress VPC와 Application VPC가 같은 리전에 있는 구성" src="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/04/11/Figure-1-without-description.drawio.png" />
+<em>그림 1: Ingress VPC와 Application VPC가 같은 리전에 있는 구성</em></p>
+<p>이 구성은 서로 다른 환경 간에 워크로드를 엄격하게 격리하면서 트래픽을 중앙에서 검사하도록 보장합니다.</p>
+<h4 id="_5">패킷 흐름 살펴보기<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+<p>이 섹션에서는 그림 2에 나타낸 패킷 흐름을 살펴봅니다.</p>
+<p><img alt="외부 클라이언트에서 출발해 Ingress VPC의 방화벽과 ALB를 거치고, Ingress 세그먼트와 Application 세그먼트 간 세그먼트 공유를 통해 Cloud WAN Core Network Edge를 지나, Application VPC의 워크로드 리소스에서 끝나는 트래픽 경로를 번호로 표시한 AWS Cloud WAN 패킷 흐름도. us-east-1 리전에서 라우팅 테이블, 여러 가용 영역의 서브넷, Cloud WAN 연결(association)을 거치는 양방향 트래픽 흐름을 13단계로 보여 줍니다." src="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/04/11/Figure-2-without-Description.drawio.png" />
+<em>그림 2: Ingress VPC와 Application VPC가 같은 리전에 있을 때의 패킷 흐름</em></p>
+<h5 id="_6">정방향 트래픽 흐름<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h5>
+<ol>
+<li>인터넷의 클라이언트가 ALB의 도메인 이름을 확인해 퍼블릭 IPv4 주소(또는 IPv6 글로벌 유니캐스트 주소)를 얻고, AZ-A의 노드에 연결합니다.</li>
+<li>인터넷 게이트웨이는 <a href="https://docs.aws.amazon.com/ko_kr/vpc/latest/userguide/gateway-route-tables.html">게이트웨이 라우팅 테이블</a>을 사용해 수신 라우팅을 수행하고, Firewall 서브넷 내 AZ-A에 배포된 Network Firewall 엔드포인트로 패킷을 보냅니다.</li>
+<li>방화벽 어플라이언스는 구성된 보안 정책을 평가해 트래픽 허용 또는 거부를 결정합니다. 허용된 트래픽은 방화벽 엔드포인트에서 Public 서브넷의 ALB로 전달됩니다.</li>
+<li>ALB는 IP 기반 대상 그룹으로 트래픽을 분산합니다. 이 트래픽은 AWS Cloud WAN 연결(attachment)을 거쳐 AWS Cloud WAN의 지정된 Ingress 세그먼트로 전달됩니다.</li>
+<li>AWS Cloud WAN은 Ingress 세그먼트에서 Application VPC로 트래픽을 라우팅합니다.</li>
+<li>트래픽은 대상 Application VPC로 들어가 NLB 서브넷의 내부 <a href="https://aws.amazon.com/ko/elasticloadbalancing/network-load-balancer/">Network Load Balancer(NLB)</a>가 처리합니다. 내부 NLB의 고정 IP 주소를 등록하려면 인터넷 연결 ALB는 반드시 대상 유형으로 IP를 사용해야 합니다.</li>
+<li>NLB는 네트워크 계층 로드 밸런싱을 수행해 <a href="https://aws.amazon.com/ko/ec2/">Amazon Elastic Compute Cloud(Amazon EC2)</a> 인스턴스에서 호스팅되는 백엔드 애플리케이션 대상으로 트래픽을 분산합니다.</li>
+</ol>
+<h5 id="_7">반환 트래픽 흐름<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h5>
+<ol>
+<li>Application VPC의 EC2 인스턴스가 NLB에 응답합니다.</li>
+<li>NLB는 반환 트래픽을 처리해 응답을 AWS Cloud WAN Application 세그먼트로 다시 전달합니다.</li>
+<li>AWS Cloud WAN은 반환 패킷을 Application 세그먼트에서 Ingress VPC로 다시 라우팅합니다.</li>
+<li>반환 트래픽은 AWS Cloud WAN 연결(attachment)을 통해 Ingress VPC로 들어가 ALB로 전달됩니다.</li>
+<li>ALB는 반환 트래픽을 처리해, 원래 트래픽이 들어온 AZ와 같은 AZ의 Network Firewall 엔드포인트로 전달합니다.</li>
+<li>방화벽이 반환 트래픽을 검증한 뒤, 패킷은 인터넷 게이트웨이를 거쳐 처음 요청한 인터넷 클라이언트로 돌아갑니다.</li>
+</ol>
+<p>이 아키텍처는 AWS 리전마다 단일 적용 지점을 제공하므로 중복이 줄고 정책 관리가 간소해집니다. AWS Cloud WAN은 서로 다른 네트워크 세그먼트와 환경 간의 격리를 유지하면서, 검사를 마친 트래픽을 알맞은 Application VPC로 라우팅합니다.</p>
+<h4 id="_8">다중 리전 수신 확장<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
+<p>이 아키텍처는 여러 리전에 전용 Ingress VPC를 배포해 여러 검사 리전을 지원하도록 확장할 수 있습니다. 그림 3과 같이 리전별 Ingress VPC는 각각 자체 인터넷 게이트웨이와 Network Firewall 엔드포인트를 갖습니다. 이렇게 하면 지리적으로 분산된 검사 기능을 제공하면서, 애플리케이션은 비즈니스 요구 사항에 따라 중앙 집중식 또는 분산형으로 둘 수 있습니다. 이 방식은 모든 진입 지점에서 일관된 보안 태세를 유지하면서 리전 수준의 이중화, 글로벌 사용자를 위한 지연 시간 단축, 데이터 주권 요구 사항 준수를 제공합니다.</p>
+<p><img alt="그림 3: 다중 리전 수신 확장" src="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/04/11/Figure3-without-description.drawio.png" />
+<em>그림 3: 다중 리전 수신 확장</em></p>
+<h3 id="2-ingress-vpc-application-vpc-aws">시나리오 2: Ingress VPC와 Application VPC가 서로 다른 AWS 리전에 있는 경우<a class="headerlink" href="#2-ingress-vpc-application-vpc-aws" title="Permanent link">&para;</a></h3>
+<p>이 시나리오에서는 AWS Cloud WAN의 글로벌 백본을 사용해 한 리전의 중앙 집중식 Ingress VPC에서 다른 리전에 배포된 Application VPC로 트래픽을 라우팅합니다. 일부 조직은 리전 간 지연 시간이 약간 늘어나는 것을 감수하고, 수신 인프라를 통합하거나 비용을 줄이거나 다중 리전 환경 전반의 보안 정책 관리를 단순화하기 위해 이 방식을 선택할 수 있습니다. 이 패턴은 기술적으로 가능하지만, 프로덕션 워크로드에 도입하기 전에 복원력에 미치는 영향을 검토해 볼 필요가 있습니다. 리전 진입 지점이 하나뿐이면 Ingress VPC의 리전 장애나 잘못된 구성이 다른 리전의 애플리케이션까지 영향 범위를 넓힐 수 있습니다. 조직은 이러한 고려 사항을 자체 비용, 운영, 지연 시간 요구 사항과 신중하게 비교하는 것이 좋습니다.</p>
+<p>복원력과 성능이 우선인 다중 리전 배포에서는 "다중 리전 수신 확장" 섹션에서 설명한 대로 각 리전에 Application VPC와 함께 전용 Ingress VPC를 배포할 것을 권장합니다. 이 방식은 글로벌 네트워크 전반에서 일관된 보안 통제를 유지하면서 리전 수준의 이중화, 글로벌 사용자를 위한 낮은 지연 시간, 좁은 영향 범위를 제공합니다.</p>
+<h4 id="_9">아키텍처<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h4>
+<p>그림 4는 이 패턴을 보여 줍니다. Application VPC는 us-east-1(버지니아 북부) 리전과 us-east-2(오하이오) 리전에 배포되어 있고, 중앙 집중식 Ingress VPC는 us-east-1(버지니아 북부)에 있습니다. 트래픽 흐름은 시나리오 1에서 설명한 13단계 과정과 같으며, Ingress VPC와 Application VPC 간의 리전 간 라우팅은 AWS Cloud WAN의 글로벌 백본이 처리합니다. 코어 네트워크 정책과 세그먼트 구성은 시나리오 1과 동일합니다.</p>
+<p><img alt="us-east-1(버지니아 북부)의 Ingress VPC와 us-east-1 및 us-east-2(오하이오) 리전의 Application VPC가 Core Network Edge 두 개(CNE 1, CNE 2)로 연결된 AWS Cloud WAN 다중 리전 아키텍처 다이어그램. 각 VPC의 가용 영역별 방화벽, ALB, 워크로드, NLB, Cloud WAN 서브넷을 보여 주며, Cloud WAN 세그먼트(Ingress, Application)가 세그먼트 공유를 통해 리전 간 라우팅을 제공하고 모든 경로는 전파된 경로로 표시되어 있습니다." src="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/04/11/Figure-4-Without-Description.drawio.png" />
+<em>그림 4: Ingress VPC와 Application VPC가 서로 다른 리전에 있는 구성</em></p>
+<h2 id="aws-cloud-wan_2">AWS Cloud WAN을 사용한 중앙 집중식 수신 검사와 송신 검사의 통합<a class="headerlink" href="#aws-cloud-wan_2" title="Permanent link">&para;</a></h2>
+<p>강력한 네트워크 보안을 추구하는 조직은 양방향 트래픽 흐름에 대한 완전한 가시성과 통제가 필요합니다. 앞 섹션에서는 Network Firewall을 갖춘 전용 Ingress VPC를 사용한 중앙 집중식 수신 검사를 다뤘지만, 많은 고객은 AWS 환경을 떠나는 송신 트래픽도 검사하고 통제해야 합니다. AWS Cloud WAN은 송신 트래픽에는 <a href="https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html">서비스 삽입</a> 기능을 사용하고 수신 트래픽에는 기존 검사 방식을 지원하는 방식으로 이를 통합해, 일원화된 보안 아키텍처를 구성합니다.</p>
+<h3 id="_10">통합 아키텍처 개요<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>그림 5는 두 가지 전문화된 방식을 통한 포괄적인 트래픽 검사를 보여 줍니다. 수신 트래픽의 경우, Network Firewall 엔드포인트를 갖춘 전용 Ingress VPC가 인터넷 게이트웨이로 들어오는 인터넷 트래픽을 검사한 뒤 AWS Cloud WAN 코어 네트워크를 통해 Application VPC로 라우팅합니다. 송신 트래픽의 경우, AWS Cloud WAN 서비스 삽입 기능이 <a href="https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html"><code>send-to</code></a> 세그먼트 동작을 사용해 Application VPC의 아웃바운드 트래픽이 인터넷이나 온프레미스 대상에 도달하기 전에 중앙 검사 지점을 거치도록 자동으로 보냅니다.</p>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>Egress VPC(그림 5)에 표시된 GWLB 엔드포인트는 IPv4와 IPv6 트래픽 모두에 중앙 집중식 인터넷 송신을 제공합니다. IPv6 접두사는 할당된 VPC 안에서만 유효하므로, 인터넷으로 향하는 트래픽의 IPv6 주소는 반드시 중앙 집중식 Egress VPC에서 변환해야 합니다. 따라서 GWLB 뒤의 서드 파티 어플라이언스가 NAT66(상태 저장 IPv6-IPv6 네트워크 주소 변환) 또는 NPTv6(상태 비저장 일대일 IPv6 접두사 변환)을 지원해야 합니다. 이 글을 쓰는 시점에 Network Firewall은 NAT66/NPTv6을 지원하지 않습니다. 이 아키텍처는 글로벌 유니캐스트 주소(GUA), IPv6 고유 로컬 주소(ULA), 프라이빗 GUA IPv6 주소를 사용하는 리소스의 인터넷 송신을 지원합니다. 자세한 내용은 <a href="https://aws.amazon.com/blogs/networking-and-content-delivery/design-and-build-ipv6-internet-inspection-architectures-on-aws/">Design and build IPv6 internet inspection architectures on AWS</a>를 참조하십시오.</p>
+</div>
+<p><img alt="수신 트래픽 처리를 위한 Ingress VPC, 워크로드 호스팅을 위한 Application VPC, 아웃바운드 인터넷 트래픽 검사를 위한 Egress VPC 등 VPC 세 개를 사용해 중앙 집중식 인터넷 수신 검사와 송신 검사를 통합한 AWS Cloud WAN 아키텍처 다이어그램. 모든 VPC가 단일 Core Network Edge(CNE)로 연결되고, Cloud WAN이 Ingress, Application, Network Function Group 세그먼트를 통해 트래픽 흐름을 조율합니다. 세그먼트 공유 구성과, 인터넷 트래픽 검사를 위해 Egress VPC NFG로 send-to 삽입을 수행하는 세그먼트 동작 코드 조각이 포함되어 있습니다." src="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/04/11/Figure5-without-description.drawio.png" />
+<em>그림 5: AWS Cloud WAN을 사용한 중앙 집중식 인터넷 수신 검사와 송신 검사의 통합 아키텍처</em></p>
+<p>이 솔루션은 양방향 트래픽에 단일 AWS Cloud WAN 코어 네트워크를 사용하고, 송신 검사에는 강화된 세그먼트 정책과 <code>send-to</code> 동작을 사용해 인프라 투자 효과를 극대화합니다. 통합 방식은 일원화된 관리 인터페이스를 통해 상당한 운영상 이점을 제공합니다. 네트워크 관리자는 일관된 AWS Cloud WAN 도구로 세그먼트 정책을 구성하고, 트래픽 흐름을 모니터링하고, 연결 문제를 해결할 수 있습니다. 이렇게 통합하면 별도의 네트워킹 인프라를 관리하는 복잡성이 사라지고, 조직의 모든 트래픽 흐름에 대한 중앙 가시성은 유지됩니다.</p>
+<h2 id="_11">고려 사항<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>서비스 삽입 범위와 아키텍처 계획:</strong> AWS Cloud WAN 서비스 삽입은 <a href="https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/cloudwan-policy-service-insertion.html"><code>send-via</code></a> 동작으로 중앙 집중식 East-West 트래픽 검사를, <code>send-to</code> 동작으로 중앙 집중식 인터넷 송신 트래픽 검사를 지원합니다. 인터넷 수신 시나리오에서는 계층형 검사 아키텍처를 구현할 수 있습니다. 먼저 전용 Ingress VPC에서 AWS Network Firewall(원래 클라이언트 IP 가시성을 유지) 같은 서비스로 1차 위협 필터링을 수행하고, 이어서 트래픽이 Ingress 세그먼트에서 Application 세그먼트로 라우팅될 때 East-West 세그먼트 분리 정책을 위해 선택적으로 Cloud WAN 서비스 삽입을 적용하는 방식입니다. 이 글에서는 Cloud WAN 라우팅 전에 VPC 경계에서 트래픽을 검사하는 단일 계층 수신 검사 방식을 보여 드립니다. 이 방식은 보안 태세를 유지하면서 이중 검사에 따른 부담을 피할 수 있습니다.</li>
+<li>로드 밸런싱 고려 사항:<ul>
+<li><strong>VPC 간 로드 밸런싱:</strong><ul>
+<li>ALB를 대상으로 하는 NLB를 사용할 때는 두 로드 밸런서가 반드시 같은 VPC와 AWS 계정에 있어야 합니다. 이 <a href="https://docs.aws.amazon.com/ko_kr/elasticloadbalancing/latest/network/application-load-balancer-target.html">제한</a> 때문에 Application VPC의 ALB를 Ingress VPC의 NLB 대상으로 구성할 수 없습니다. AWS Cloud WAN 아키텍처를 설계할 때 이 제약을 신중하게 고려하는 것이 좋습니다. 반면 NLB는 AZ별 고정 IP 주소를 지원하므로, Application VPC의 NLB를 Ingress VPC의 ALB 대상(IP 대상 사용)으로 구성할 수 있습니다.</li>
+<li>AWS Cloud WAN은 IP 기반 라우팅이 필요하므로, ALB의 대상 그룹에는 NLB의 DNS 이름이 아니라 NLB의 프라이빗 IP 주소를 구성해야 합니다. 이 글에서는 경로 기반 라우팅과 SSL 종료 같은 계층 7 기능을 활용하기 위해 NLB 앞에 ALB를 둡니다. 사용 사례에 고정 IP가 필요한 순수 계층 4 로드 밸런싱만 필요하다면 NLB 앞에 NLB를 둘 수도 있습니다.</li>
+</ul>
+</li>
+<li><strong>클라이언트 IP 보존과 가시성:</strong> Ingress VPC에 NLB를 배포하고 AWS Cloud WAN으로 연결된 다른 VPC에 대상을 등록한 경우에는 클라이언트 IP 보존을 활성화할 수 없습니다. 클라이언트 IP 보존을 사용하려면 대상이 로드 밸런서와 같은 VPC에 있거나 같은 리전의 피어링된 VPC에 있어야 하기 때문입니다. 이 구성에서는 NLB의 프라이빗 IP 주소가 대상으로 전달되는 트래픽의 소스 IP로 사용됩니다. ALB는 설계상 클라이언트 IP 데이터를 보존하지 않으며, 원래 클라이언트 IP는 IP 패킷 헤더 자체에 나타나지 않습니다. 원래 클라이언트 IP 데이터가 필요한 애플리케이션은 대칭 트래픽 아키텍처를 깨뜨리지 않고 X-Forwarded-For 헤더(ALB 사용 시)나 Proxy Protocol v2(NLB 사용 시)로 이 정보를 얻을 수 있습니다.</li>
+</ul>
+</li>
+<li><strong>아키텍처 복잡성과 영향 범위:</strong> 중앙 집중식 수신 검사를 구현하면 분산 모델보다 아키텍처가 더 복잡해집니다. 중앙 집중화로 영향 범위도 커집니다. 문제가 개별 애플리케이션 스택에 국한되지 않고, 중앙 방화벽 인프라의 잘못된 구성 하나가 여러 백엔드 애플리케이션에 동시에 영향을 줄 수 있습니다. 이러한 운영 위험을 중앙 집중식 보안 정책 관리의 이점과 비교해 보고, 견고한 변경 관리 프로세스, 네트워킹/클라우드 팀과 애플리케이션 팀 간의 긴밀한 협업 절차, 포괄적인 모니터링, 자동 롤백 기능을 갖추는 것을 고려하십시오.</li>
+</ul>
+<h2 id="_12">결론<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<p>이 글에서는 AWS Cloud WAN 네트워킹 기능을 활용해 중앙 집중식 인터넷 수신 검사 패턴을 구현하는 방법을 보여 드렸습니다. 보안, 고가용성, 확장성에 대한 일반적인 엔터프라이즈 요구 사항을 해결하는 다양한 아키텍처 방식을 살펴보았습니다. AWS Cloud WAN을 Network Firewall이나 GWLB 같은 보완 서비스와 함께 사용하면, 글로벌 네트워크 인프라 전반에 일관된 보안 통제를 제공하는 견고하고 안전한 수신 아키텍처를 구축할 수 있습니다. 단일 리전 배포든 다중 리전 환경이든, 이 패턴을 활용하면 운영 효율성과 비용 효율성을 유지하면서 포괄적인 보안 조치를 구현할 수 있습니다. 시작하려면 <a href="https://docs.aws.amazon.com/ko_kr/network-manager/latest/cloudwan/what-is-cloudwan.html">AWS Cloud WAN</a>, <a href="https://docs.aws.amazon.com/ko_kr/network-firewall/latest/developerguide/what-is-aws-network-firewall.html">Network Firewall</a>, <a href="https://docs.aws.amazon.com/ko_kr/elasticloadbalancing/latest/gateway/introduction.html">GWLB</a> 문서를 참조하십시오.</p>
+<h2 id="_13">저자 소개<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<p><img alt="Mandar Alankar" src="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2025/04/10/mandara_new.png" /></p>
+<h3 id="mandar-alankar">Mandar Alankar<a class="headerlink" href="#mandar-alankar" title="Permanent link">&para;</a></h3>
+<p>Mandar Alankar는 AWS의 Senior Networking Solutions Architect입니다. 네트워킹 기술에 열정을 갖고 있으며, 혁신을 통해 고객의 복잡한 문제를 해결하는 일을 좋아합니다. University of Colorado Boulder에서 통신(Telecommunications) 석사 학위를 받았습니다. 시애틀에 살며 여행과 야외 활동을 즐깁니다.</p>
+<p><img alt="Vihar Kodakandla" src="https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2026/04/10/Adobe-Express-file-1.png" /></p>
+<h3 id="vihar-kodakandla">Vihar Kodakandla<a class="headerlink" href="#vihar-kodakandla" title="Permanent link">&para;</a></h3>
+<p>Vihar Kodakandla는 AWS의 Domain Specialist Engineer입니다. UOps 고객을 담당하는 엔지니어로서 고객 온보딩, 고객 상황 파악, Critical Workload Review를 통한 지속적이고 선제적인 메커니즘 제공에 집중하고 있습니다. 고객과 함께 복잡한 기술 문제를 해결하고, AWS 네트워킹 서비스 전반에서 복원력과 관찰성을 개선할 기회를 찾습니다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      개인이 운영하는 비공식 사이트입니다. AWS 공식 문서가 아니며, 내용은 AWS의 공식 입장을 대변하지 않습니다.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
