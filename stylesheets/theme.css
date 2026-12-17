@@ -224,3 +224,18 @@
 .md-footer {
   --md-footer-fg-color--lighter: rgba(255, 255, 255, 0.7);
 }
+
+/* 바닥글 한 줄 배치: 왼쪽 안내 문구, 오른쪽 "Made with Material for MkDocs". 좁은 화면에서는 줄바꿈한다. */
+.md-footer-meta__inner .md-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  flex-grow: 1;
+  column-gap: 1rem;
+}
+.md-copyright__highlight {
+  margin-right: auto;
+}
+.md-copyright a {
+  margin-left: 0.25em;
+}
