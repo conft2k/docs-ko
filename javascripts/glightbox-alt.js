@@ -1,15 +1,9 @@
 // 그림 확대 창의 이미지에 원래 그림의 대체 텍스트를 붙인다(화면 읽기 도구용).
-// mkdocs-glightbox가 페이지 끝에서 전역 const lightbox를 만들므로 load 이후에 연결한다.
-window.addEventListener("load", function () {
-  if (typeof lightbox === "undefined" || !lightbox.on) return;
-  lightbox.on("slide_after_load", function (data) {
-    var trigger = data && data.trigger;
-    if (!trigger) {
-      var all = document.querySelectorAll("a.glightbox");
-      trigger = all[data && data.index];
-    }
-    var src = trigger && trigger.querySelector("img");
-    var img = data && data.slideNode && data.slideNode.querySelector("img");
-    if (src && img && src.alt) img.alt = src.alt;
+// GLightbox는 링크의 data-alt를 슬라이드 img의 alt로 쓰므로, 초기화 전에 각 링크에 채워 둔다.
+(function () {
+  var links = document.querySelectorAll("a.glightbox");
+  Array.prototype.forEach.call(links, function (a) {
+    var img = a.querySelector("img");
+    if (img && img.alt && !a.hasAttribute("data-alt")) a.setAttribute("data-alt", img.alt);
   });
-});
+})();
