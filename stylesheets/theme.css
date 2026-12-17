@@ -132,6 +132,7 @@
   border-top: 1px solid var(--tn-line);
 }
 .md-typeset h1 + h2,
+.md-typeset hr + h2,
 .md-typeset > h2:first-child {
   border-top: 0;
 }
@@ -277,12 +278,15 @@
   flex: 1;
   min-width: 0;
 }
-.md-typeset .author-card__body h3 {
-  margin-top: 0;
-}
 .md-typeset .author-card__body p {
   margin-bottom: 0;
   color: var(--md-default-fg-color--light);
+}
+.md-typeset .author-card__body p.author-card__name {
+  margin: 0 0 0.6em;
+  font-family: var(--tn-heading-font);
+  font-size: 1.25em;
+  color: var(--md-default-fg-color);
 }
 @media screen and (max-width: 30em) {
   .md-typeset .author-card {
